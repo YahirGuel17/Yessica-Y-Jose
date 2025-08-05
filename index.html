@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación de Boda</title>
+
+  <!-- Fuente Cinzel -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Fuente cursiva para títulos -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0;
+    }
+
+    /* SECCIÓN SUPERIOR con fondo de la foto */
+    .seccion-superior {
+  position: relative;
+  width: 100%;
+  min-height: 550px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.seccion-superior::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('boda1.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.seccion-superior > * {
+  position: relative;
+  z-index: 2;
+}
+
+    .logo {
+      width: 90%;
+      max-width: 350px;
+      margin: 30px auto 15px;
+      z-index: 2;
+    }
+
+    .fecha {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 10px;
+      color: #000;
+      z-index: 2;
+    }
+
+    .countdown-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 40px;
+      margin-bottom: 30px;
+      width: 100%;
+      max-width: 350px;
+      z-index: 2;
+    }
+
+    .countdown-numeros {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+    }
+
+    .cuadro {
+      background-color: white;
+      color: black;
+      border-radius: 10px;
+      flex: 1;
+      padding: 15px 0;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .countdown-textos {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      color: black;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    audio {
+      margin: 30px auto 10px;
+      width: 90%;
+      max-width: 400px;
+      z-index: 2;
+    }
+
+    .animated {
+      animation: pulsoZoom 0.6s ease;
+    }
+
+    @keyframes pulsoZoom {
+      0% { transform: scale(1.3); opacity: 0.5; }
+      40% { transform: scale(0.9); opacity: 1; }
+      70% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .momentos-especiales {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+      padding: 20px;
+      background-image: url('fondoseccion2.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-color: white;
+    }
+
+    .contenedor-frase {
+  background-color: white;
+  border-radius: 15px;
+  padding: 25px 20px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  margin: 40px auto;
+  border: 1px solid #ccc; /* línea gris clara */
+}
+
+    .frase {
+      font-family: 'Cinzel', serif;
+      font-weight: 400;
+      font-size: 16px;
+      color: #222;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .logo-frase {
+      max-width: 140px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* FOTO PADRES */
+    .seccion-padres {
+  width: 100%;
+  padding: 20px;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  margin: 40px auto;
+  border: 1px solid #ccc; /* línea gris clara */
+  border-radius: 15px;
+  max-width: 90%;
+  box-sizing: border-box;
+}
+
+.imagen-padres {
+  max-width: 90%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+    .imagen-padres:hover {
+      transform: scale(1.02);
+    }
+
+    /* SECCIÓN CUÁNDO Y DÓNDE */
+    .cuandodonde {
+  width: 100%;
+  padding: 50px 20px 30px;
+  background-color: #fff;
+  margin: 40px auto;
+  border: 1px solid #ccc; /* línea gris clara */
+  border-radius: 15px;
+  max-width: 90%;
+  box-sizing: border-box;
+}
+    .titulo-cuando {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      color: #a47080;
+      margin-bottom: 10px;
+    }
+
+    .subtitulo-fecha {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #444;
+      margin-bottom: 30px;
+    }
+
+    .seccion-lugar {
+      margin-bottom: 50px;
+    }
+
+    .lugar-titulo {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    .lugar-img {
+      max-width: 70%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+    }
+
+    .direccion {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .boton-mapa {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: white;
+  color: #7a6200;
+  border: 1px solid #7a6200;
+  border-radius: 25px;
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  transition: all 0.3s ease;
+}
+
+.boton-mapa:hover {
+  background-color: #7a6200;
+  color: white;
+}
+
+
+    @media (max-width: 480px) {
+      .fecha { font-size: 22px; }
+      .cuadro { font-size: 22px; padding: 12px 0; }
+      .countdown-textos { font-size: 12px; }
+      .countdown-wrapper { max-width: 320px; }
+      .seccion-superior { min-height: 550px; }
+      .titulo-cuando { font-size: 30px; }
+      .subtitulo-fecha { font-size: 22px; }
+    }
+
+    .color-dorado {
+  color: #7a6200;
+}
+
+.seccion-regalos {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.cuadro-regalos {
+  border: 1px solid #ccc; /* línea gris clarita */
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 600px;
+  text-align: center;
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.titulo-regalos {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-family: 'Cinzel', serif;
+}
+
+.texto-regalos {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.iconos-regalos {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.icono-regalo {
+  width: 60px;
+  height: auto;
+}
+
+.seccion-carrusel {
+  border: 1px solid #ccc;
+  padding: 30px;
+  margin: 40px;
+  text-align: center;
+  background-color: white;
+  border-radius: 15px;
+}
+
+.carrusel-container {
+  position: relative;
+  overflow: hidden;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.carrusel {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  width: 100%;
+}
+
+.carrusel img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 10px;
+  margin: 0 5px;
+}
+
+.carrusel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: white;
+  border: 1px solid #7a6200;
+  color: #7a6200;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.carrusel-btn.prev {
+  left: -30px;
+}
+
+.carrusel-btn.next {
+  right: -30px;
+}
+
+.titulo-carrusel {
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+.carrusel-contenedor {
+  overflow: hidden;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+.carrusel-imagenes {
+  display: flex;
+  animation: deslizar 40s linear infinite;
+}
+
+.carrusel-imagenes img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 10px;
+}
+
+/* Animación infinita */
+@keyframes deslizar {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Sección con margen gris */
+.seccion-margen {
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin: 40px auto;
+  max-width: 90%;
+  background-color: white;
+  box-sizing: border-box;
+  border-radius: 10px;
+}
+
+/* Título centrado y con espacio */
+.titulo-seccion {
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+/* Carrusel contenedor */
+.carrusel-contenedor {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* Carrusel interno */
+.carrusel-imagenes {
+  display: flex;
+  width: max-content;
+  animation: deslizar 40s linear infinite;
+}
+
+.carrusel-imagenes img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 10px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Animación infinita */
+@keyframes deslizar {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Responsive para móvil */
+@media screen and (max-width: 600px) {
+  .carrusel-imagenes img {
+    max-width: 250px;
+  }
+}
+
+.contenedor-despedida {
+  text-align: center;
+}
+
+.img-despedida {
+  width: 100%;
+  max-width: 800px;
+  height: auto;       /* para que se ajuste proporcionalmente */
+  object-fit: contain; /* para que no se recorte */
+  border-radius: 10px;
+  margin: 0 auto;
+  display: block;
+}
+
+
+
+@media screen and (max-width: 600px) {
+  .img-despedida {
+    height: 350px;     
+}
+
+.img-despedida {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- SECCIÓN 1 -->
+  <div class="seccion-superior">
+    <img src="logoboda.png" alt="Logo Boda" class="logo">
+    <div class="fecha">23 | AGOSTO | 2025</div>
+    <div class="countdown-wrapper">
+      <div class="countdown-numeros">
+        <div class="cuadro" id="dias">--</div>
+        <div class="cuadro" id="horas">--</div>
+        <div class="cuadro" id="minutos">--</div>
+        <div class="cuadro" id="segundos">--</div>
+      </div>
+      <div class="countdown-textos">
+        <span>Días</span><span>Horas</span><span>Min.</span><span>Seg.</span>
+      </div>
+    </div>
+    <audio controls>
+      <source src="boda1.mp3" type="audio/mp3">
+      Tu navegador no soporta audio :(
+    </audio>
+  </div>
+
+  <!-- SECCIÓN 2 -->
+  <section class="momentos-especiales">
+    <div class="contenedor-frase">
+      <p class="frase">
+        Hay momentos en la vida que son especiales por sí solos.<br>
+        Compartirlos con las personas que quieres los convierte inolvidables.
+      </p>
+      <img src="logoyachi.png" alt="Logo Yachi" class="logo-frase">
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: PADRES -->
+  <section class="seccion-padres">
+    <img src="padresboda.jpg" alt="Nuestros Padres" class="imagen-padres">
+  </section>
+
+  <!-- SECCIÓN 4: LUGAR -->
+  <section class="cuandodonde">
+    <h2 class="titulo-cuando color-dorado">¿Cuándo y Dónde?</h2>
+    <p class="subtitulo-fecha">23 de agosto 2025</p>
+
+    <div class="seccion-lugar">
+      <div class="lugar-titulo color-dorado">CEREMONIA</div>
+      <img src="ceremonia.jpg" alt="Lugar de la ceremonia" class="lugar-img">
+      <p class="direccion"><strong class="color-dorado">Templo Apostólico de Restauración</strong><br>
+        Zapateros No. 501, Colonia Alianza, Monterrey N.L.
+      </p>
+      <div class="hora-evento color-dorado"> <strong>5:00 p.m.</strong></div>
+      <br>
+      <a class="boton-mapa" href="https://maps.app.goo.gl/ZtQPa7RKFLS6hzgd8" target="_blank">VER MAPA</a>
+    </div>
+        
+    <div class="seccion-lugar">
+      <div class="lugar-titulo color-dorado">RECEPCIÓN</div>
+      <img src="recepcion.jpg" alt="Lugar de la recepción" class="lugar-img">
+      <p class="direccion">
+        <strong class="color-dorado">Quinta de Gala</strong><br>
+        Mariola No. 207, Col. Marisol, Monterrey N.L.
+      </p>
+
+      <div class="hora-evento color-dorado"> <strong>7:30 p.m.</strong></div>
+      <br>
+      <a class="boton-mapa" href="https://maps.app.goo.gl/ASXTbrnwF3S46qt77" target="_blank">VER MAPA</a>
+    </div>
+    
+  </section>
+
+<!-- SECCIÓN 5: REGALOS -->
+<section class="seccion-regalos">
+  <div class="cuadro-regalos">
+    <h2 class="titulo-regalos color-dorado">REGALOS</h2>
+    <p class="texto-regalos">
+      Sabemos que el amor se demuestra de muchas formas,<br>
+      y si deseas regalarnos algo especial, te compartimos nuestras opciones con el corazón lleno de gratitud.
+    </p>
+    <div class="iconos-regalos">
+      <img src="sobre.jpg" alt="Icono sobre" class="icono-regalo">
+      <img src="regalo.jpg" alt="Icono regalo" class="icono-regalo">
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 6: CARRUSEL DE FOTOS -->
+<!-- SECCIÓN CARRUSEL -->
+<section class="seccion-margen">
+  <h2 class="titulo-seccion color-dorado">Nuestros Mejores Momentos</h2>
+  <div class="carrusel-contenedor">
+    <div class="carrusel-imagenes">
+      <img src="carrusel1.jpg" alt="Foto 1">
+      <img src="carrusel2.jpg" alt="Foto 2">
+      <img src="carrusel3.jpg" alt="Foto 3">
+      <img src="carrusel4.jpg" alt="Foto 4">
+      <img src="carrusel5.jpg" alt="Foto 5">
+      <img src="carrusel6.jpg" alt="Foto 6">
+      <img src="carrusel7.jpg" alt="Foto 7">
+
+      <!-- Duplicadas para loop suave -->
+      <img src="carrusel1.jpg" alt="Foto 1 duplicada">
+      <img src="carrusel2.jpg" alt="Foto 2 duplicada">
+      <img src="carrusel3.jpg" alt="Foto 3 duplicada">
+      <img src="carrusel4.jpg" alt="Foto 4 duplicada">
+      <img src="carrusel5.jpg" alt="Foto 5 duplicada">
+      <img src="carrusel6.jpg" alt="Foto 6 duplicada">
+      <img src="carrusel7.jpg" alt="Foto 7 duplicada">
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 7: DESPEDIDA -->
+<section class="seccion-despedida" style="max-width: 800px; margin: 40px auto;">
+  <img src="despedida.png" alt="Despedida" class="img-despedida" />
+</section>
+
+
+<script>
+  // CUENTA REGRESIVA
+  const cuadros = {
+    dias: document.getElementById("dias"),
+    horas: document.getElementById("horas"),
+    minutos: document.getElementById("minutos"),
+    segundos: document.getElementById("segundos"),
+  };
+
+  function actualizarCuentaRegresiva() {
+    const fechaBoda = new Date("August 23, 2025 17:00:00").getTime();
+    const ahora = new Date().getTime();
+    const diferencia = fechaBoda - ahora;
+
+    if (diferencia <= 0) {
+      document.querySelector('.countdown-wrapper').innerHTML = "¡Ya comenzó la boda!";
+      return;
+    }
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+    const valores = { dias, horas, minutos, segundos };
+
+    for (const [clave, valor] of Object.entries(valores)) {
+      if (cuadros[clave].textContent != valor) {
+        cuadros[clave].textContent = valor;
+        cuadros[clave].classList.add('animated');
+        setTimeout(() => cuadros[clave].classList.remove('animated'), 600);
+      }
+    }
+  }
+
+  setInterval(actualizarCuentaRegresiva, 1000);
+  actualizarCuentaRegresiva();
+</script>
+
+<script>
+  const carrusel = document.querySelector(".carrusel");
+  const images = document.querySelectorAll(".carrusel img");
+  const prevBtn = document.querySelector(".carrusel-btn.prev");
+  const nextBtn = document.querySelector(".carrusel-btn.next");
+
+  let currentIndex = 0;
+
+  function updateCarrusel() {
+    const imageWidth = images[0].clientWidth + 10; // Incluye margen
+    carrusel.style.transform = `translateX(-${currentIndex * imageWidth}px)`;
+  }
+
+  nextBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % images.length;
+    updateCarrusel();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    updateCarrusel();
+  });
+
+  // Movimiento automático cada 4 segundos
+  setInterval(() => {
+    currentIndex = (currentIndex + 1) % images.length;
+    updateCarrusel();
+  }, 4000);
+</script>
+</body>
+</html>
